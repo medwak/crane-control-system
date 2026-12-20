@@ -1,0 +1,19 @@
+[project]
+name = "cranectl"
+version = "0.1.0"
+description = "Overhead crane control system: bridge, trolley, hoist, anti-sway, safety interlocks"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+rpi = ["RPi.GPIO", "pymodbus"]
+test = ["pytest"]
+
+[project.scripts]
+cranectl = "cranectl.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["cranectl*"]
